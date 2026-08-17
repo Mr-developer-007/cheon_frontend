@@ -98,7 +98,7 @@ const CategorySection = () => {
                   <div className="flex flex-col items-center gap-3 md:gap-4">
                     
                     {/* Image Wrapper */}
-                    <div className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 lg:w-36 lg:h-36 rounded-full bg-gray-50 flex items-center justify-center overflow-hidden ring-1 ring-gray-200 group-hover/card:ring-blue-500 group-hover/card:shadow-lg transition-all duration-300">
+                    <div className="relative w-24 h-24 md:w-32 md:h-32 lg:w-36 lg:h-36 rounded-full bg-gray-50 flex items-center justify-center overflow-hidden ring-1 ring-gray-200 group-hover/card:ring-blue-500 group-hover/card:shadow-lg transition-all duration-300">
                       <img 
                         src={category.image} 
                         alt={category.title} 

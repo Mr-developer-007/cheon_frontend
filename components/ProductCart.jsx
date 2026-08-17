@@ -175,7 +175,7 @@ try {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white transition-all duration-500 hover:-translate-y-1 hover:border-black/15 hover:shadow-[0_20px_55px_rgba(0,0,0,0.09)]">
       {/* Image */}
-      <div className="relative aspect-[5/6] overflow-hidden bg-[#f4f4f2]">
+      <div className="relative  aspect-square md:aspect-[5/6] overflow-hidden bg-[#f4f4f2]">
         <Link
           href={`/product/${product.slug}`}
           className="block h-full w-full"
@@ -184,7 +184,7 @@ try {
             src={productImage}
             alt={product.title}
             loading="lazy"
-            className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+            className="h-full w-full object-cover object-center"
           />
         </Link>
 

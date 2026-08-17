@@ -14,8 +14,11 @@ import LoginPopup from "./SignUp"
 import { toggle } from "./Store/LoginPopup";
 import { getUser } from "./Store/userSlice";
 import { useRouter } from "next/navigation";
+import SearchInput from "./SearchInput";
 const Header = () => {
   const [open, setOpen] = useState(false);
+    const [closeInput, setCloseInput] = useState(false);
+
 const {showPopup} =useSelector(state=>state.toggleUser)
 const {isAuthenticated,userData} =useSelector(state=>state.user)
  const route = useRouter()
@@ -38,6 +41,10 @@ const dispatch =useDispatch()
   return (
     <header className="w-full sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-neutral-200">
      {showPopup &&  <LoginPopup /> }
+    
+     {closeInput && <SearchInput  closeInput={()=>setCloseInput(false)}/> }
+
+
       <div className="w-full bg-black text-white text-center text-xs sm:text-sm py-2 tracking-wide">
         Free shipping on orders above ₹999
       </div>
@@ -100,7 +107,7 @@ const dispatch =useDispatch()
 
           {/* Right Icons */}
           <div className="hidden md:flex items-center gap-5">
-            <button className="text-xl hover:scale-110 transition">
+            <button onClick={()=>setCloseInput(true)}   className="text-xl hover:scale-110 transition">
               <FiSearch />
             </button>
 
@@ -145,15 +152,15 @@ const dispatch =useDispatch()
           ))}
 
           <div className="flex items-center gap-5 pt-3">
-            <button className="flex items-center gap-2 text-sm font-medium">
+            <button onClick={()=>setCloseInput(true)} className="flex items-center gap-2 text-sm font-medium">
               <FiSearch /> Search
             </button>
 
-            <button onClick={()=>{isAuthenticated ?"":  dispatch(toggle(true))}}  className="flex items-center gap-2 text-sm font-medium">
+            <button onClick={()=>{isAuthenticated ? (route.push("/user"),setOpen(!open)):  dispatch(toggle(true))}}  className="flex items-center gap-2 text-sm font-medium">
               <FiUser /> Account
             </button>
 
-            <button onClick={()=>{isAuthenticated ?"":  dispatch(toggle(true))}} className="flex items-center gap-2 text-sm font-medium">
+            <button onClick={()=>{isAuthenticated ?(route.push("/cart"),setOpen(!open)):  dispatch(toggle(true))}} className="flex items-center gap-2 text-sm font-medium">
               <FiShoppingBag /> Cart
             </button>
           </div>
